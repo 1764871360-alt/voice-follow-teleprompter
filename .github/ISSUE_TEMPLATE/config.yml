@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私密报告安全漏洞
+    url: https://github.com/1764871360-alt/voice-follow-teleprompter/security/advisories/new
+    about: 涉及安全或隐私的问题请使用私密报告，不要公开提交。
