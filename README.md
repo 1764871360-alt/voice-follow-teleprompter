@@ -4,7 +4,19 @@
 
 适合短视频、演讲、课程、会议和视频面试。新版 Edge / Chrome 会优先直接录制 MP4；不支持 MP4 的浏览器会安全保留 WebM。稿件、设置和录像默认只留在你的电脑，不需要账号，也不会上传云端。
 
-![随声提词器界面](docs/screenshot.png)
+[⬇️ 直接下载 Windows 免安装版 v1.0.0](https://github.com/1764871360-alt/voice-follow-teleprompter/releases/download/v1.0.0/voice-follow-teleprompter-v1.0.0-windows-x64.zip)　·　[查看全部版本](https://github.com/1764871360-alt/voice-follow-teleprompter/releases)　·　[打开操作手册](docs/操作手册.md)
+
+![随声提词器演示](docs/demo.gif)
+
+## 30 秒上手
+
+1. 点击上方按钮下载 ZIP，解压到一个普通文件夹。
+2. 双击 `启动随声提词器.cmd`，等待 Edge 或 Chrome 自动打开。
+3. 粘贴逐字稿或导入 TXT，点击“装入稿件”。
+4. 用 `←` / `→` 试读几张短卡；需要自动翻页时按 `V` 开启语音跟随。
+5. 需要录像时按 `R`，允许摄像头和麦克风权限；看到“录像已保存”后，可在 `recordings` 文件夹找到文件。
+
+正式拍摄时，建议把提词框固定在屏幕顶部，再按 `F11` 全屏，让字幕尽量靠近摄像头。详细设置见[操作手册](docs/操作手册.md)。
 
 ## 主要功能
 
@@ -20,12 +32,30 @@
 
 ## Windows 免安装版
 
-1. 从 [Releases](https://github.com/1764871360-alt/voice-follow-teleprompter/releases) 下载最新版 ZIP。
+1. 从 [Releases](https://github.com/1764871360-alt/voice-follow-teleprompter/releases) 下载最新版 ZIP；当前版本也可用页面顶部按钮直接下载。
 2. 解压到普通文件夹。
 3. 双击 `启动随声提词器.cmd`。
 4. 首次使用摄像头或语音跟随时，允许 Edge / Chrome 使用摄像头和麦克风。
 
 不需要安装 Python。录像保存在解压目录下的 `recordings` 文件夹。
+
+### 首次启动出现 Windows 安全提示
+
+当前免安装版没有购买商业代码签名证书，Windows SmartScreen 可能显示“Windows 已保护你的电脑”或“未知发布者”。这不代表软件一定有问题，但请只从本仓库的 [Releases](https://github.com/1764871360-alt/voice-follow-teleprompter/releases) 下载，并在运行前核对文件完整性。
+
+在 ZIP 所在文件夹打开 PowerShell，执行：
+
+```powershell
+Get-FileHash .\voice-follow-teleprompter-v1.0.0-windows-x64.zip -Algorithm SHA256
+```
+
+v1.0.0 官方 ZIP 的 SHA-256 应为：
+
+```text
+769fd776009d103535d3926bf60f1770c5fad5b72e2a0a64809afc13c3bfb199
+```
+
+确认下载来源和校验值都正确后，可在提示中选择“更多信息”→“仍要运行”。不要关闭 Windows Defender，也不要从陌生网盘或转载链接下载。浏览器随后出现的摄像头、麦克风权限提示是录像和语音跟随功能所需；不使用这些功能时可以拒绝。
 
 ## 操作手册
 
@@ -103,6 +133,10 @@ pwsh -File scripts/build-release.ps1 -Version 1.0.0
 
 请使用启动脚本打开。浏览器的摄像头权限和本地保存接口需要本地服务。
 
+**Windows 提示“未知发布者”，还能运行吗？**
+
+请先确认文件来自本仓库 Release，并按上文核对 SHA-256。两项都正确后，可以选择“更多信息”→“仍要运行”；不要为了运行软件而关闭系统安全防护。
+
 **录像会上传吗？**
 
 不会。网页资源和保存接口都来自本机，服务只接受本机请求。
@@ -117,7 +151,7 @@ pwsh -File scripts/build-release.ps1 -Version 1.0.0
 
 ## 参与贡献与安全
 
-欢迎阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 后提交 Issue 或 Pull Request。安全问题请按 [SECURITY.md](SECURITY.md) 说明私下报告，不要在公开 Issue 中放入稿件、录像或设备信息。
+欢迎阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 后提交 [Bug 报告](https://github.com/1764871360-alt/voice-follow-teleprompter/issues/new?template=bug_report.yml) 或 [功能建议](https://github.com/1764871360-alt/voice-follow-teleprompter/issues/new?template=feature_request.yml)，也可以提交 Pull Request。安全问题请按 [SECURITY.md](SECURITY.md) 说明私下报告，不要在公开 Issue 中放入稿件、录像或可识别个人身份的设备信息。
 
 ## 许可证
 
