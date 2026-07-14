@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="随声提词器：本地、隐私优先、停顿自动翻页、摄像头录制与MP4保存。">
+  <title>随声提词器 · Voice Follow Teleprompter</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><i></i></div>
+      <div>
+        <strong>随声提词器</strong>
+        <small>VOICE FOLLOW · LOCAL FIRST</small>
+      </div>
+    </div>
+    <div class="top-status">
+      <div class="status-chip" id="serverChip"><i></i><span id="serverLabel">检查本地服务</span></div>
+      <div class="status-chip" id="micChip"><i></i><span id="micLabel">麦克风未开启</span><b class="volume"><em id="volumeBar"></em></b></div>
+      <div class="status-chip record-status" id="recordChip"><i></i><span id="recordStatus">镜头未开启</span></div>
+      <div class="clock" id="timer">00:00</div>
+    </div>
+  </header>
+
+  <div class="progress-track"><i id="progressBar"></i></div>
+
+  <main>
+    <section class="prompt-shell" id="promptShell" aria-label="提词区域">
+      <span class="corner corner-tl"></span>
+      <span class="corner corner-br"></span>
+      <div class="card-view" id="cardView">
+        <div class="cue-row" id="cueRow"></div>
+        <div class="card-text-wrap">
+          <div class="card-text" id="cardText"></div>
+        </div>
+        <div class="card-footer">
+          <span id="nextPeek">下一张</span>
+          <b id="cardCount">01 / 01</b>
+        </div>
+      </div>
+      <div class="scroll-view is-hidden" id="scrollView">
+        <div class="focus-line"></div>
+        <article id="scrollContent"></article>
+      </div>
+      <button class="resize-handle" id="resizeHandle" type="button" aria-label="调整提词框大小"></button>
+    </section>
+
+    <div class="lens-marker" id="lensMarker" title="拖到摄像头附近">
+      <span></span>
+      <small>镜头</small>
+    </div>
+    <div class="connector" id="connector"></div>
+
+    <section class="camera-panel is-hidden" id="cameraPanel" aria-label="摄像头预览">
+      <video id="cameraPreview" autoplay playsinline muted></video>
+      <div class="camera-top">
+        <span><i></i> 本地预览</span>
+        <div>
+          <button id="hidePreviewBtn" type="button">隐藏</button>
+          <button id="closeCameraBtn" type="button">关闭</button>
+        </div>
+      </div>
+      <div class="camera-rec" id="cameraRec">REC</div>
+    </section>
+
+    <nav class="dock" aria-label="主要控制">
+      <button class="dock-button" id="previousBtn" type="button"><b>←</b><span>上一张</span></button>
+      <button class="dock-button primary" id="playBtn" type="button"><b>▶</b><span>开始</span></button>
+      <button class="dock-button" id="nextBtn" type="button"><b>→</b><span>下一张</span></button>
+      <button class="dock-button" id="voiceBtn" type="button"><b>声</b><span>语音跟随</span></button>
+      <button class="dock-button record" id="recordBtn" type="button"><b>●</b><span>电脑录像</span></button>
+      <button class="dock-button" id="editBtn" type="button"><b>稿</b><span>编辑稿件</span></button>
+      <button class="dock-button" id="moreBtn" type="button"><b>调</b><span>显示设置</span></button>
+    </nav>
+
+    <aside class="settings-panel is-hidden" id="settingsPanel">
+      <div class="settings-head"><strong>镜头旁设置</strong><button id="closeSettingsBtn" type="button">×</button></div>
+      <label>
+        <span>显示模式</span>
+        <select id="modeSelect">
+          <option value="cards">智能短卡</option>
+          <option value="scroll">连续滚动</option>
+        </select>
+      </label>
+      <label>
+        <span>字号 <b id="fontValue">36 px</b></span>
+        <input id="fontRange" type="range" min="22" max="54" value="36">
+      </label>
+      <label>
+        <span>提词框宽度 <b id="widthValue">560 px</b></span>
+        <input id="widthRange" type="range" min="340" max="920" value="560">
+      </label>
+      <label>
+        <span>提词框高度 <b id="heightValue">220 px</b></span>
+        <input id="heightRange" type="range" min="170" max="420" value="220">
+      </label>
+      <label>
+        <span>停顿翻页 <b id="silenceValue">1.5 秒</b></span>
+        <input id="silenceRange" type="range" min="900" max="3000" step="100" value="1500">
+      </label>
+      <label>
+        <span>滚动速度 <b id="speedValue">30</b></span>
+        <input id="speedRange" type="range" min="10" max="80" value="30">
+      </label>
+      <button class="panel-action" id="pinBtn" type="button">取消固定在顶部</button>
+      <button class="panel-action" id="previewBtn" type="button">显示 / 隐藏镜头预览</button>
+    </aside>
+
+    <section class="setup-overlay" id="setupOverlay" aria-label="稿件设置">
+      <div class="setup-card">
+        <div class="setup-title">
+          <div>
+            <span class="eyebrow">LOCAL · PRIVATE · YOUR WORDS</span>
+            <h1>让稿子跟着你的声音走</h1>
+            <p>粘贴逐字稿，或导入TXT。停顿后自动翻页，录像只保存在本机。</p>
+          </div>
+          <button class="icon-close" id="closeSetupBtn" type="button" aria-label="关闭">×</button>
+        </div>
+
+        <div class="preset-row">
+          <button class="preset active" id="shortPresetBtn" type="button">60秒口播示例</button>
+          <button class="preset" id="sharePresetBtn" type="button">3–5分钟分享示例</button>
+          <button class="preset" id="clearScriptBtn" type="button">清空</button>
+          <span>提示写法：［情绪｜动作］</span>
+        </div>
+
+        <textarea id="scriptEditor" spellcheck="false" aria-label="逐字稿"></textarea>
+
+        <div class="editor-tools">
+          <input id="fileInput" type="file" accept=".txt,text/plain" hidden>
+          <button id="importBtn" type="button">导入 TXT</button>
+          <button id="exportBtn" type="button">导出 TXT</button>
+          <span id="editorStats">0 字 · 0 张卡片</span>
+        </div>
+
+        <div class="setup-grid">
+          <label>
+            <span>目标时长（分钟）</span>
+            <input id="targetMinutes" type="number" min="0" max="180" step="0.5" value="5">
+            <small>填0表示不提醒</small>
+          </label>
+          <label>
+            <span>录像名称</span>
+            <input id="recordingName" type="text" maxlength="80" value="随声录制">
+            <small>保存时会自动加日期和时间</small>
+          </label>
+        </div>
+
+        <div class="setup-actions">
+          <div>
+            <b id="estimateLabel">预计 00:00</b>
+            <small id="formatLabel">优先直接录制 MP4</small>
+          </div>
+          <button class="secondary" id="setupCameraBtn" type="button">检查摄像头</button>
+          <button class="start-button" id="applyScriptBtn" type="button">装入稿件</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="countdown is-hidden" id="countdown">
+      <div>
+        <span>看镜头，准备开始</span>
+        <strong id="countdownNumber">3</strong>
+        <button id="cancelCountdownBtn" type="button">取消</button>
+      </div>
+    </section>
+
+    <section class="result-overlay is-hidden" id="resultOverlay">
+      <div class="result-card">
+        <span class="result-icon" id="resultIcon">✓</span>
+        <h2 id="resultTitle">录像已保存</h2>
+        <p id="resultMessage"></p>
+        <div class="result-actions">
+          <a class="result-primary" id="primaryDownload" href="#" download>下载录像</a>
+          <a class="result-secondary is-hidden" id="sourceDownload" href="#" download>保留原始录像</a>
+          <button id="closeResultBtn" type="button">返回提词器</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="file-warning is-hidden" id="fileWarning">
+      请从“启动随声提词器.cmd”打开，以便使用麦克风、摄像头和本地保存。
+    </div>
+  </main>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

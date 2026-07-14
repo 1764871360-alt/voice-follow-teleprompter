@@ -1,0 +1,32 @@
+# Runtime data
+recordings/
+.runtime/
+user-data/
+*.mp4
+*.webm
+*.part
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build output
+build/
+dist/
+*.spec
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local test artifacts
+.coverage
+.pytest_cache/
+test-output/
+.test-artifacts/
+test-results/
+playwright-report/

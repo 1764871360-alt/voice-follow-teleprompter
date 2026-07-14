@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test card splitting and browser logic
+        run: node --test tests/core.test.mjs
+      - name: Test local recording server
+        run: python -m unittest tests/test_server.py
+      - name: Scan for private content and large files
+        run: python tests/privacy_scan.py
+      - name: Install pinned build dependency
+        run: python -m pip install -r requirements-build.txt
+      - name: Build Windows portable package
+        shell: pwsh
+        run: ./scripts/build-release.ps1 -Version 1.0.0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-follow-teleprompter-windows
+          path: dist/*.zip
