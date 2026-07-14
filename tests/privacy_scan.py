@@ -2,6 +2,10 @@ import pathlib
 import sys
 
 
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SKIP_PARTS = {'.git', '.venv', 'venv', 'build', 'dist', '.runtime', 'recordings', 'user-data', '__pycache__'}
 TEXT_SUFFIXES = {'.html', '.css', '.js', '.mjs', '.py', '.md', '.txt', '.ps1', '.cmd', '.yml', '.yaml', '.json'}
