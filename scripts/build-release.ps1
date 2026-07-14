@@ -12,7 +12,7 @@ $SpecOutput = Join-Path $PyInstallerRoot "spec"
 $ReleaseRoot = Join-Path $Root "dist"
 $PackageName = "随声提词器-v$Version-windows-x64"
 $PackageDir = Join-Path $ReleaseRoot $PackageName
-$ZipPath = Join-Path $ReleaseRoot "$PackageName.zip"
+$ZipPath = Join-Path $ReleaseRoot "voice-follow-teleprompter-v$Version-windows-x64.zip"
 
 foreach ($Path in @($PackageDir, $ZipPath)) {
     if (Test-Path -LiteralPath $Path) {
